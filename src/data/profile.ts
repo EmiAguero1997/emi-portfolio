@@ -26,7 +26,7 @@ export const experience = [
     bullets: [
       "Built an Angular 17+ (signals, standalone components) and .NET Core management system that replaced paper- and photo-based weigh-ticket tracking; the company now runs its controls and calculations in the app.",
       "Deployed the system to production on a Linux VM with Docker and CI/CD pipelines and runners, automating a deploy on every push to master.",
-      "Delivered the system as the sole developer, with a first production deploy within days to validate the pipelines and Docker images, using Cursor for AI-assisted development under project rules I defined.",
+      "Delivered the system as the sole developer, with a first production deploy within days to validate the pipelines and Docker images, using Cursor and Claude for AI-assisted development under project rules I defined.",
     ],
   },
   {
@@ -41,9 +41,10 @@ export const experience = [
   },
   {
     company: "Folcode",
-    role: "Frontend Developer",
+    role: "Full Stack Developer",
     dates: "Jul 2021 - May 2023",
     bullets: [
+      "Built and extended Node.js API endpoints and redesigned the relational database schemas behind them, so the system could support the client's real requirements that the previous database design blocked.",
       "Built an Angular frontend from scratch and owned its full lifecycle (environments, project structure, DevOps test and production setup), taking it to production with problem-free deploys.",
       "Built the Angular UI and client-side logic for provincial government platforms (Tax Incentives program, Elegí Bien, Capacitur), all running in production.",
       "Built 6 reusable Angular components across 2 projects, removing 100+ lines of code, and 13 fully responsive screens with CSS Grid and media queries.",
@@ -96,11 +97,11 @@ export const skills = [
   { group: "Tools", items: "Git, GitHub, GitLab, Bitbucket, Jira, Postman" },
   { group: "Architecture & quality", items: "REST APIs, Axios, state management, Agile (Scrum/Kanban), Cypress, Karma/Jasmine, code reviews" },
   { group: "UI", items: "Responsive design, accessibility (ARIA, screen readers), Material UI, Bootstrap" },
-  { group: "AI tooling", items: "Cursor" },
+  { group: "AI tooling", items: "Cursor, Claude" },
 ];
 
 export const education = {
-  title: "Licentiate in Computer Science (not completed, reached 3rd year)",
+  title: "Coursework in Computer Science",
   school: "National University of San Juan",
   place: "San Juan, Argentina",
   dates: "2016 - 2022",
