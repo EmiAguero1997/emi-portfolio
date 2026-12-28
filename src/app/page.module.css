@@ -107,7 +107,7 @@ a.secondary {
 .profileImg {
   position: relative;
   z-index: 1; /* Ensures the image is on top of other elements except the circle */
-  border-radius: 10%;
+  border-radius: 50%; /* Keeps the shoulders inside the circle */
   filter: grayscale(30%);
   mix-blend-mode: multiply;
   opacity: 0.7;

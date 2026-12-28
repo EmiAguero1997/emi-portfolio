@@ -102,7 +102,7 @@ export default function Home() {
 >
   <div className={styles.imageContainer}>
     <Image
-      src="/noBgProfile2.png"
+      src="/profile.png"
       className={styles.profileImg}
       priority
       width={350}
