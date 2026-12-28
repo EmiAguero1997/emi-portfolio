@@ -5,6 +5,7 @@ import Image from "next/image";
 export default function Contact() {
     const phoneNumber = '(+54) 2645810700';
     const email = "Emiaguero1997@gmail.com"
+    const phoneHref = `tel:${phoneNumber.replace(/[^+\d]/g, '')}`;
     return (
         <div className={styles.gridContainer}>
             <div className={`container ${styles.mainContainer}`}>
@@ -29,7 +30,7 @@ export default function Contact() {
                             </div>
                             <div className="col-10">
                                 <h3>Email</h3>
-                                <span>{email}</span>
+                                <a href={`mailto:${email}`} className="text-reset text-decoration-none">{email}</a>
                             </div>
                         </div>
                         <div className="row mt-4">
@@ -38,7 +39,7 @@ export default function Contact() {
                             </div>
                             <div className="col-10">
                                 <h3>Phone</h3>
-                                <span>{phoneNumber}</span>
+                                <a href={phoneHref} className="text-reset text-decoration-none">{phoneNumber}</a>
                             </div>
                         </div>
                         </div>
