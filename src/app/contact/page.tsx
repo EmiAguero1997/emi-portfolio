@@ -3,7 +3,7 @@ import * as motion from "framer-motion/client";
 import Image from "next/image";
 
 export default function Contact() {
-    const phoneNumber = '(+54) 2645810700';
+    const phoneNumber = '+54 9 264 581-0700';
     const email = "Emiaguero1997@gmail.com"
     const phoneHref = `tel:${phoneNumber.replace(/[^+\d]/g, '')}`;
     return (
