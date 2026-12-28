@@ -1,148 +1,164 @@
-import * as motion from "framer-motion/client"
-import styles from "./page.module.css";
-import 'bootstrap/dist/css/bootstrap.min.css';
 import Image from "next/image";
+import CopyForAi from "./components/copy-for-ai";
+import Icon from "./components/svg-icon";
+import Reveal from "./components/reveal";
+import Section from "./components/section";
+import { profileMarkdown } from "@/data/markdown";
+import { education, experience, profile, projects, siteUrl, skills } from "@/data/profile";
+import { stack } from "@/data/stack";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.jobTitle,
+  url: siteUrl,
+  image: `${siteUrl}/profile.png`,
+  sameAs: [profile.linkedin],
+  knowsAbout: stack.map((item) => item.name),
+  alumniOf: { "@type": "EducationalOrganization", name: education.school },
+};
+
+function ContactLinks() {
+  return (
+    <ul className="links">
+      {profile.email && (
+        <li>
+          <a className="link" href={`mailto:${profile.email}`}>
+            <Icon name="email" /><span className="link__text">{profile.email}</span>
+          </a>
+        </li>
+      )}
+      <li>
+        <a className="link" href={profile.linkedin} rel="me noopener">
+          <Icon name="linkedin" /><span className="link__text">{profile.linkedin.replace("https://www.", "")}</span>
+        </a>
+      </li>
+    </ul>
+  );
+}
+
+function DownloadCv() {
+  return (
+    <a className="button" href={profile.cv} download="Emiliano-Aguero-CV.pdf">
+      <Icon name="download" /><span>Download CV</span>
+    </a>
+  );
+}
 
 export default function Home() {
-  const linkedinUrl = 'https://www.linkedin.com/in/aguero-emiliano';
-  const aboutMe = "Senior Full Stack Engineer with 5+ years of experience and a track record in fintech, building online banking features used by thousands of users in Argentina. Specialized in Angular (RxJS, state management, Reactive Forms), with hands-on React/Next.js project experience. Experience in public-sector projects: complex REST APIs, asynchronous data flows, and UI/UX performance."
-
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
-
-    <div className={styles.mainContainer}>
-
-      <div className={`container d-grid ${styles.gridContainer}`}>
-        <div className={`row mb-4 mt-4 justify-content-between ${styles.header}`}>
-          <div className="col-12 col-lg-6 col-md-6">
-
-            <motion.div initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} className="d-flex align-content-center">
-              <h1>Emiliano</h1><h1 className={styles.authorName}>.</h1>
-            </motion.div>
-
-          </div>
-          <div className="col-12 col-lg-6 col-md-6">
-            <motion.div initial={{ x: 1000, opacity: 0 }} animate={{ x: 0, opacity: 1 }} className="d-flex align-content-center justify-content-center">
-              <h1>Technologies</h1>
-            </motion.div>
-            <motion.div initial={{ x: 1000, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
-              <div className="row justify-content-center">
-                <div className="col-auto">
-                  <h3>Main</h3>
+      <section className="hero" aria-labelledby="hero-name">
+        <div className="container">
+          <Reveal>
+            <div className="hero__inner">
+              <Image className="avatar" src="/profile.png" alt={profile.name} width={320} height={320} priority />
+              <div>
+                <p className="eyebrow hero__eyebrow">{profile.eyebrow}</p>
+                <h1 className="hero__name" id="hero-name">{profile.name}</h1>
+                <p className="hero__title">{profile.headline}</p>
+                <ContactLinks />
+                <div className="hero__actions">
+                  <DownloadCv />
+                  <CopyForAi text={profileMarkdown} />
                 </div>
-                <div className="col-auto">
-                  <Image src="/angularLogo.svg" width={35} height={35} quality={100} alt="angularLogo"></Image>
-                </div>
-                
-
-              </div>
-              <div className="row justify-content-center">
-              <div className="col-auto">
-                  <h3>Others</h3>
-                </div>
-                <div className="col-auto">
-                  <Image src="/nextjsLogo.svg" width={35} height={35} quality={100} alt="nextjsLogo"></Image>
-                </div>
-                <div className="col-auto">
-                  <Image src="/reactLogo.svg" width={35} height={35} quality={100} alt="reactLogo"></Image>
-                </div>
-                <div className="col-auto">
-                  <Image src="/nodejsLogo.svg" width={35} height={35} quality={100} alt="nodejsLogo"></Image>
-                </div>
-              </div>
-
-
-
-            </motion.div>
-
-          </div>
-        </div>
-        <div className="row mt-4 justify-content-between">
-          <motion.div initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="order-2 order-lg-1 order-md-1 col-12 col-lg-6 col-md-6">
-            <p>Senior Full Stack Engineer.</p>
-            <h1 className={styles.bigTitle}>Hello, I am</h1>
-            <h1 className={`${styles.authorName} ${styles.bigTitle}`}>Emiliano Agüero</h1>
-            <div className="row g-5">
-              <div className="col-auto">
-                <motion.a
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  href="/EA-CV-HV.pdf"
-                  download="EA-CV.pdf"
-                  className="btn btn-secondary btn-lg mt-4"
-                >
-                  Download CV <Image src="/downloadIcon.svg" width={25} height={25} alt="download"></Image>
-                </motion.a>
-              </div>
-              <div className="col-auto">
-                <motion.div whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}>
-                  <motion.a href={linkedinUrl} target="_blank">
-                    <Image src="/linkedinLogo.svg" width={50} height={50} alt="linkedinLogo" className="mt-4"></Image>
-                  </motion.a>
-                </motion.div>
-
               </div>
             </div>
-            <div className="mt-4">
-              <span className={styles.smallText}>{aboutMe}</span>
-            </div>
-
-
-
-
-
-          </motion.div>
-
-          <motion.div
-  initial={{ y: -100, opacity: 0 }}
-  animate={{ y: 0, opacity: 1 }}
-  transition={{ delay: 1 }}
-  className="order-1 order-lg-2 order-md-2 col-12 col-lg-6 col-md-6 d-flex justify-content-center align-items-center mb-4"
->
-  <div className={styles.imageContainer}>
-    <Image
-      src="/profile.png"
-      className={styles.profileImg}
-      priority
-      width={350}
-      height={350}
-      quality={100}
-      alt="Picture of the author"
-    />
-    <motion.svg
-      fill="transparent"
-      viewBox="0 0 506 506"
-      className={styles.circle}
-    >
-      <motion.circle
-        cx={253}
-        cy={253}
-        r={250}
-        stroke="#7fffd4"
-        strokeWidth={4}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{strokeDasharray: "24 10 0 0"}}
-        animate={{
-          strokeDasharray:["15 120 25 25", "16 25 92 72", "4 250 22 22"],
-          rotate:[120,360]
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          repeatType: 'reverse'
-        }}
-      />
-    </motion.svg>
-  </div>
-</motion.div>
-          
+          </Reveal>
         </div>
+      </section>
 
-      </div>
+      <Section title="About">
+        <div className="prose">
+          {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+      </Section>
 
-    </div>
+      <Section title="Experience">
+        <div className="xp">
+          {experience.map((job) => (
+            <article className="xp__item" key={job.company}>
+              <h3 className="xp__company">{job.company}</h3>
+              <div className="xp__roles">
+                <div>
+                  <div className="role__head">
+                    <h4 className="role__title">{job.role}</h4>
+                    <p className="role__dates">{job.dates}</p>
+                  </div>
+                  <ul className="role__bullets">
+                    {job.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
 
+      <Section title="Projects">
+        <ul className="projects">
+          {projects.map((project) => (
+            <li key={project.name}>
+              <article className="project__card">
+                <h3 className="project__name">{project.name}</h3>
+                <p className="project__desc">{project.description}</p>
+                <ul className="tags">
+                  {project.tags.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
+                </ul>
+                {project.demo && (
+                  <p className="project__links">
+                    <a className="project__link" href={project.demo} rel="noopener">
+                      Demo<Icon name="external" /><span className="visually-hidden"> {project.name}</span>
+                    </a>
+                  </p>
+                )}
+              </article>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Stack">
+        <ul className="stack">
+          {stack.map((item) => (
+            <li className="stack__item" key={item.name}>
+              <span className="stack__logo">
+                <svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d={item.path} /></svg>
+              </span>
+              <span className="stack__name">{item.name}</span>
+            </li>
+          ))}
+        </ul>
+        <dl className="skills">
+          {skills.map((skill) => (
+            <div className="skills__group" key={skill.group}>
+              <dt>{skill.group}</dt>
+              <dd>{skill.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section title="Education">
+        <div className="edu__head">
+          <h3 className="edu__title">{education.title}</h3>
+          <p className="edu__dates">{education.dates}</p>
+        </div>
+        <p className="edu__school">{education.school}</p>
+        <p className="edu__detail">{education.place}</p>
+      </Section>
+
+      <Section title="Contact">
+        <div className="contact">
+          <p className="contact__lead">Let&apos;s talk. Reach me on any of these channels.</p>
+          {profile.email && <a className="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>}
+          <ContactLinks />
+          <div className="contact__actions"><DownloadCv /></div>
+        </div>
+      </Section>
+    </>
   );
 }

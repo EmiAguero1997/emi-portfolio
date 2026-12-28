@@ -1,27 +1,13 @@
-import styles from '../page.module.css';
-import Image from 'next/image';
+import { profile } from "@/data/profile";
+import Icon from "./svg-icon";
 
-export default function Footer(){
-    return(
-        <div className="container p-4">
-            <div className="row justify-content-center g-3">
-            <div className={`col-12 align-content-center d-flex justify-content-center`}>
-                <span className={styles.authorName}>Made with</span>
-            </div>
-            <div className="col-auto">
-                <Image src="/nextjsLogo.svg" width={50} height={50} alt='nextLogo'></Image>
-            </div>
-            <div className="col-auto">
-                <Image src="/reactLogo.svg" width={50} height={50} alt='nextLogo'></Image>
-            </div>
-            <div className="col-auto">
-            <Image src="/framer-motion.svg" width={50} height={50} alt='nextLogo'></Image>
-            </div>
-            <div className="col-auto">
-            <Image src="/bootstrap.svg" width={50} height={50} alt='nextLogo'></Image>
-            </div>
-        </div>
-        </div>
-        
-    )
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container site-footer__inner">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <a className="to-top" href="#top"><Icon name="up" /><span>Back to top</span></a>
+      </div>
+    </footer>
+  );
 }
