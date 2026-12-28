@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Home() {
   const linkedinUrl = 'https://www.linkedin.com/in/aguero-emiliano';
-  const aboutMe = "A persistent and focused Frontend Developer with experience in object-oriented programming and web development using Angular TS, React/NextJs, Git, Bitbucket, HTML, CSS, and other related technologies. Proficient in Agile/Scrum methodologies, API integration, and deployment. Skilled in developing efficient solutions to meet client needs. Fluent in English."
+  const aboutMe = "Senior Full Stack Engineer with 5+ years of experience and a track record in fintech, building online banking features used by thousands of users in Argentina. Specialized in Angular (RxJS, state management, Reactive Forms), with hands-on React/Next.js project experience. Experience in public-sector projects: complex REST APIs, asynchronous data flows, and UI/UX performance."
 
   return (
 
@@ -59,7 +59,7 @@ export default function Home() {
         </div>
         <div className="row mt-4 justify-content-between">
           <motion.div initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="order-2 order-lg-1 order-md-1 col-12 col-lg-6 col-md-6">
-            <p>Frontend Developer.</p>
+            <p>Senior Full Stack Engineer.</p>
             <h1 className={styles.bigTitle}>Hello, I am</h1>
             <h1 className={`${styles.authorName} ${styles.bigTitle}`}>Emiliano Agüero</h1>
             <div className="row g-5">

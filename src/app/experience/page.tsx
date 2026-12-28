@@ -3,71 +3,52 @@ import styles from '../page.module.css';
 import * as motion from "framer-motion/client"
 
 export default function Experience() {
-  interface ExperienceItem {
-    name: string;
-    description: string;
-  }
-
   interface Experience {
     enterpriseName: string;
     period: string;
-    description: ExperienceItem[];
+    role: string;
+    location: string;
+    description: string[];
     sites?: string[]; // Optional property as it's not present in every experience
-    subDesc?:string;
   }
 
   const experience: Experience[] = [
     {
-      enterpriseName: 'Moby Digital',
-      period: 'May 2023 - Present',
-      subDesc:'ICBC Mobile Banking',
+      enterpriseName: 'Agro-export company (contract)',
+      period: 'October 2026 - Present',
+      role: 'Full Stack Engineer',
+      location: 'Remote',
       description: [
-        {
-          name: 'Investment Funds',
-          description: 'I developed screens and business logic for the investment funds section, benefiting thousands of direct users.'
-        },
-        {
-          name: 'Payments Module Refactoring',
-          description: 'I carried out redesigns and refactoring in the payments module of the application, handling highly complex code. These improvements optimized user interaction with the platform, increasing efficiency and user experience.'
-        },
-        {
-          name: 'Recharges module',
-          description:'I contributed to develop most part of recharges module, separating this feature from Payments module to achieve cleaner code and simple structure.'
-        },
-        {
-          name: 'Migration of Travel Notifications Functionality',
-          description: 'I participated in the development and migration of the travel notifications feature, enabling users to activate the use of their cards abroad, improving their experience.'
-        }
+        'Built an Angular 17+ (signals, standalone components) and .NET Core management system that replaced paper- and photo-based weigh-ticket tracking; the company now runs its controls and calculations in the app.',
+        'Deployed the system to production on a Linux VM with Docker and CI/CD pipelines and runners, automating a deploy on every push to master.',
+        'Delivered the system as the sole developer, with a first production deploy within days to validate the pipelines and Docker images, using Cursor for AI-assisted development under project rules I defined.'
+      ]
+    },
+    {
+      enterpriseName: 'Moby Digital',
+      period: 'May 2023 - September 2026',
+      role: 'Frontend Developer (ICBC Mobile App Project)',
+      location: 'Córdoba, Argentina (Remote / occasional hybrid)',
+      description: [
+        'Built the Investment, Credit Card, Recharges and Transfers modules of ICBC Online Banking in Angular, used by thousands of users in Argentina.',
+        'Cut load times in payment and account-selection flows by replacing cascading API calls with parallel RxJS requests, which also fixed race conditions.',
+        'Built custom Reactive Forms with dynamic validators and real-time state sync, preventing UI errors on initial load.',
+        "Wrote Karma/Jasmine unit tests and Cypress end-to-end tests and reviewed teammates' pull requests, meeting the project's code-quality standards.",
+        'Fixed production issues in Angular with the team during an accelerated release while explaining them to bank stakeholders in real time, keeping the release on its scheduled date.'
       ]
     },
     {
       enterpriseName: 'Folcode',
-      period: 'July 2021 – May 2023',
+      period: 'July 2021 - May 2023',
+      role: 'Frontend Developer',
+      location: 'San Juan, Argentina (Remote / occasional hybrid)',
       description: [
-        {
-          name: 'UI Implementation and Business Logic Development',
-          description: 'Implemented user interface designs and developed business logic requirements for each frontend view.'
-        },
-        {
-          name: 'Collaborative IT Development',
-          description: 'Worked alongside other IT members to plan, design, and develop efficient and scalable solutions.'
-        },
-        {
-          name: 'Customer-Focused Software Design',
-          description: 'Designed and developed software that met client needs, ensuring high-quality delivery.'
-        },
-        {
-          name: 'Unit Testing, API Integration, and Bug Fixing',
-          description: 'Conducted unit tests, handled REST API development, and fixed bugs to ensure smooth functionality.'
-        },
-        {
-          name: 'Database Analysis and Redesign',
-          description: 'Analyzed and redesigned a database to align with the specific project requirements.'
-        },
-        {
-          name: 'Endpoint Development',
-          description: 'Developed API endpoints for consumption in the frontend, enhancing data flow and user experience.'
-        }
+        'Built an Angular frontend from scratch and owned its full lifecycle (environments, project structure, DevOps test and production setup), taking it to production with problem-free deploys.',
+        'Built the Angular UI and client-side logic for provincial government platforms (Tax Incentives program, Elegí Bien, Capacitur), all running in production.',
+        'Built 6 reusable Angular components across 2 projects, removing 100+ lines of code, and 13 fully responsive screens with CSS Grid and media queries.',
+        'Built an Angular HTTP interceptor that attaches tokens and cookies and refreshes expired tokens, so users stopped losing their session.',
+        'Integrated REST APIs and wrote Karma/Jasmine unit tests, significantly reducing reported bugs.',
+        "Built and extended Node.js API endpoints and redesigned the relational database schemas behind them, so the system could support the client's real requirements that the previous database design blocked."
       ],
       sites: [
         'https://elegibiencompramejor.gob.ar/landing',
@@ -91,26 +72,18 @@ export default function Experience() {
                 <div className={styles.colContainer}>
                   <motion.h1 initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1 }} className={styles.authorName}>{item.enterpriseName}</motion.h1>
                   <motion.h4 initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1 }}>{item.period}</motion.h4>
-                  {
-                    item.subDesc && (
-                      <motion.h4 initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1 }} className={styles.authorName}>{item.subDesc}</motion.h4>
-                    )
-                  }
+                  <motion.h4 initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1 }} className={styles.authorName}>{item.role}</motion.h4>
+                  <motion.p initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1 }} className={styles.smallText}>{item.location}</motion.p>
                   <motion.div initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1.5 }}>
-                    {
-                      item.description.map((subItem, subIndex) => (
-                        <ul key={subIndex}>
-                          <li>
-
-                            <h5 className={`${styles.authorName} ${styles.smallText}`}>{subItem.name}:</h5> <p className={styles.smallText}>{subItem.description}</p>
-
-
+                    <ul>
+                      {
+                        item.description.map((detail, detailIndex) => (
+                          <li key={detailIndex}>
+                            <p className={styles.smallText}>{detail}</p>
                           </li>
-
-                        </ul>
-                      ))
-                    }
-
+                        ))
+                      }
+                    </ul>
                   </motion.div>
                   <motion.div initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1.8 }}>
                   {
