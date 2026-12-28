@@ -6,7 +6,7 @@ export const profile = {
   headline: "Senior Full Stack Engineer: Angular + .NET systems from code to production",
   eyebrow: "Angular · .NET · Fintech",
   // Public contact email. While it's empty, the site hides every email link.
-  email: "",
+  email: "emiaguero1997@gmail.com",
   linkedin: "https://www.linkedin.com/in/aguero-emiliano",
   cv: "/EA-CV-HV.pdf",
   description:
