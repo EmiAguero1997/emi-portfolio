@@ -23,7 +23,7 @@ export default function Home() {
           </div>
           <div className="col-12 col-lg-6 col-md-6">
             <motion.div initial={{ x: 1000, opacity: 0 }} animate={{ x: 0, opacity: 1 }} className="d-flex align-content-center justify-content-center">
-              <h1>Tecnologies</h1>
+              <h1>Technologies</h1>
             </motion.div>
             <motion.div initial={{ x: 1000, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
               <div className="row justify-content-center">
@@ -60,7 +60,7 @@ export default function Home() {
         <div className="row mt-4 justify-content-between">
           <motion.div initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="order-2 order-lg-1 order-md-1 col-12 col-lg-6 col-md-6">
             <p>Frontend Developer.</p>
-            <h1 className={styles.bigTitle}>Hello, i am</h1>
+            <h1 className={styles.bigTitle}>Hello, I am</h1>
             <h1 className={`${styles.authorName} ${styles.bigTitle}`}>Emiliano Agüero</h1>
             <div className="row g-5">
               <div className="col-auto">
