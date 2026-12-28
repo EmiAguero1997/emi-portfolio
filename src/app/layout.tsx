@@ -1,45 +1,53 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from "next";
+import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import AppNavbar from "./components/navbar";
-import Footer from './components/footer';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import styles from './page.module.css';
+import Footer from "./components/footer";
+import { modeScript } from "./components/mode";
+import { profile, siteUrl } from "@/data/profile";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
-
-const robotoMono = localFont({
-  src: "./fonts/RobotoMono.ttf",
-  variable: "--font-roboto-mono",
-  weight: "100 900",
-});
+const title = `${profile.name} | ${profile.headline}`;
 
 export const metadata: Metadata = {
-  title: "Emiliano Aguero",
-  description: "Portfolio",
+  metadataBase: new URL(siteUrl),
+  title,
+  description: profile.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    title,
+    description: profile.description,
+    url: "/",
+    siteName: profile.name,
+    locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#E6EEF8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1628" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} ${robotoMono.variable}`}>
-      <div className={styles.backgroundContainer}></div>
-        <AppNavbar/>
-        {children}
-        <Footer/>
+    // modeScript sets data-mode before hydration.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
+      </head>
+      <body id="top">
+        <div className="glow" aria-hidden="true">
+          {[1, 2, 3, 4].map((n) => <span key={n} className={`glow__blob glow__blob--${n}`} />)}
+        </div>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <AppNavbar />
+        <main id="main" tabIndex={-1}>{children}</main>
+        <Footer />
       </body>
     </html>
   );
